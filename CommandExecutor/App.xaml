@@ -1,0 +1,130 @@
+<Application x:Class="CommandExecutor.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <SolidColorBrush x:Key="Canvas" Color="#FAF9F4"/>
+        <SolidColorBrush x:Key="Ink" Color="#193F37"/>
+        <SolidColorBrush x:Key="Muted" Color="#536F65"/>
+        <SolidColorBrush x:Key="Green" Color="#216553"/>
+        <SolidColorBrush x:Key="Mint" Color="#E2F0E8"/>
+        <SolidColorBrush x:Key="Line" Color="#DAE2D9"/>
+        <SolidColorBrush x:Key="Peach" Color="#FFEDCF"/>
+        <SolidColorBrush x:Key="Danger" Color="#A43627"/>
+
+        <DrawingImage x:Key="Corgi">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#FFB45E" Geometry="M3,29 Q1,22 3,4 Q4,-1 9,2 L16,9 Q24,7 32,9 L39,2 Q44,-1 45,4 Q47,22 45,29 Q42,42 24,42 Q6,42 3,29 Z">
+                        <GeometryDrawing.Pen><Pen Brush="{StaticResource Ink}" Thickness="2.5" LineJoin="Round"/></GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#F38A67" Geometry="M7,7 L13,13 L7,16 Z M41,7 L35,13 L41,16 Z"/>
+                    <GeometryDrawing Brush="#FFF9E7" Geometry="M23,10 C20,15 22,25 13,25 Q3,26 10,36 Q24,46 38,36 Q45,26 35,25 C26,25 28,15 25,10 Z"/>
+                    <GeometryDrawing Brush="{StaticResource Ink}" Geometry="M11,21 A2.3,2.8 0 1 0 15.6,21 A2.3,2.8 0 1 0 11,21 M32.4,21 A2.3,2.8 0 1 0 37,21 A2.3,2.8 0 1 0 32.4,21 M20,26 Q24,23 28,26 Q28,30 24,30 Q20,30 20,26 Z"/>
+                    <GeometryDrawing Geometry="M17,31 Q20,35 24,30 Q28,35 31,31">
+                        <GeometryDrawing.Pen><Pen Brush="{StaticResource Ink}" Thickness="1.8" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <Style x:Key="JarvisWindow" TargetType="Window">
+            <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+            <Setter Property="Background" Value="{StaticResource Canvas}"/>
+            <Setter Property="Icon" Value="{StaticResource Corgi}"/>
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+            <Setter Property="UseLayoutRounding" Value="True"/>
+        </Style>
+        <Style x:Key="FloatingPanel" TargetType="Border">
+            <Setter Property="Margin" Value="20"/>
+            <Setter Property="Background" Value="{StaticResource Canvas}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="22"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="5" Direction="270" Opacity="0.22" Color="#132A23"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="ControlButton" TargetType="ButtonBase">
+            <Setter Property="Background" Value="{StaticResource Mint}"/>
+            <Setter Property="Foreground" Value="{StaticResource Green}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,9"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ButtonBase">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="10"
+                                BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.80"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.65"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource ControlButton}"/>
+        <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource ControlButton}">
+            <Setter Property="Background" Value="{StaticResource Green}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style x:Key="Quiet" TargetType="Button" BasedOn="{StaticResource ControlButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="9,7"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource Mint}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="SelectionBrush" Value="{StaticResource Green}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border CornerRadius="9" BorderThickness="{TemplateBinding BorderThickness}"
+                                Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource Green}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Application.Resources>
+</Application>

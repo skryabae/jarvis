@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <title>Jarvis · Word library</title>
+  <link rel="icon" href="/jarvis.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a href="#library" class="brand"><img alt="" src="/jarvis.svg" width="43" height="43">Jarvis</a>
+    <nav aria-label="Main">
+      <a href="#library" id="library-link"><i data-icon="library"></i>Library</a>
+      <a href="#review" id="review-link"><i data-icon="cards"></i>Review</a>
+    </nav>
+    <div class="tools">
+      <button id="command" title="Quick command (Ctrl+K)" aria-label="Quick command"><i data-icon="terminal"></i><span>Command</span><kbd>Ctrl K</kbd></button>
+      <div class="dropdown">
+        <button id="language" aria-expanded="false" aria-controls="languages"></button>
+        <div id="languages" class="popover" hidden></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="loading" role="status">Opening your library…</div>
+  <section id="library" hidden>
+    <div class="hero">
+      <div class="hero-copy">
+        <h1 id="greeting">Ready for a review?</h1>
+        <p id="summary"></p>
+        <a class="primary" href="#review" id="start"><i data-icon="cards"></i><span>Start review</span><i data-icon="arrow"></i></a>
+      </div>
+      <img src="/study.svg" alt="" width="570" height="240">
+    </div>
+    <div class="toolbar">
+      <h2>Word library <span id="count"></span></h2>
+      <label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Search words or translations" aria-label="Search words or translations" autocomplete="off"><kbd>/</kbd></label>
+      <div class="dropdown">
+        <button id="filter" class="secondary" aria-controls="filters" aria-expanded="false"><i data-icon="filter"></i>Filters</button>
+        <div id="filters" class="popover" hidden>
+          <label>Status<select id="status"><option value="">All statuses</option><option>New</option><option>Learning</option><option>Mastered</option><option>Due now</option></select></label>
+          <label>Source<select id="source"></select></label>
+          <label>Sort by<select id="sort"><option value="az">Word, A to Z</option><option value="za">Word, Z to A</option><option value="recent">Recently added</option><option value="due">Next review</option></select></label>
+          <button class="text-button" id="clear">Reset filters</button>
+        </div>
+      </div>
+      <button class="primary" id="add"><i data-icon="plus"></i>Add word</button>
+    </div>
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr>
+            <th><button id="by-word">Word<i data-icon="up"></i></button></th>
+            <th>Translation</th><th class="counts">Phrases</th><th class="counts">Sentences</th><th>Status</th><th aria-label="Actions"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden></div>
+    </div>
+  </section>
+  <section id="review" hidden></section>
+</main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
